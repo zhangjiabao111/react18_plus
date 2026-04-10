@@ -1,27 +1,29 @@
 import React from 'react'
-import Counter from './components/Counter'
-import TodoList from './components/TodoList'
-import UserList from './components/UserList'
-import AutomaticBatching from './components/AutomaticBatching'
-import SuspenseDemo from './components/SuspenseDemo'
-import TransitionDemo from './components/TransitionDemo'
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import CounterPage from './pages/CounterPage'
+import TodoListPage from './pages/TodoListPage'
+import UserListPage from './pages/UserListPage'
+import BatchingPage from './pages/BatchingPage'
+import SuspensePage from './pages/SuspensePage'
+import TransitionPage from './pages/TransitionPage'
 
 function App() {
   return (
     <div className="app">
-      <header>
-        <h1>React 18 学习 Demo</h1>
-        <p>探索 React 18 的新特性和核心概念</p>
-      </header>
-      
-      <div className="demo-grid">
-        <Counter />
-        <TodoList />
-        <UserList />
-        <AutomaticBatching />
-        <SuspenseDemo />
-        <TransitionDemo />
-      </div>
+      <Navbar />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/counter" element={<CounterPage />} />
+          <Route path="/todolist" element={<TodoListPage />} />
+          <Route path="/userlist" element={<UserListPage />} />
+          <Route path="/batching" element={<BatchingPage />} />
+          <Route path="/suspense" element={<SuspensePage />} />
+          <Route path="/transition" element={<TransitionPage />} />
+        </Routes>
+      </main>
     </div>
   )
 }
