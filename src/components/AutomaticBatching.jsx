@@ -1,14 +1,12 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 
 function AutomaticBatching() {
   const [count, setCount] = useState(0)
   const [text, setText] = useState('')
-  const [renderCount, setRenderCount] = useState(0)
+  const renderCount = useRef(0)
 
-  // 用于统计渲染次数
-  React.useEffect(() => {
-    setRenderCount(prev => prev + 1)
-  })
+  // 每次渲染时递增计数器（不会触发额外渲染）
+  renderCount.current = renderCount.current + 1
 
   const handleMultipleUpdates = () => {
     // React 18 自动批处理: 这些更新会被合并为一次渲染
@@ -38,7 +36,7 @@ function AutomaticBatching() {
             {text || '点击按钮更新状态'}
           </div>
           <div style={{ fontSize: '0.85rem', color: '#999' }}>
-            渲染次数: {renderCount}
+            渲染次数: {renderCount.current}
           </div>
         </div>
         
