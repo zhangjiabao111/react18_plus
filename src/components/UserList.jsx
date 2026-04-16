@@ -6,31 +6,38 @@ function UserList() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // 模拟 API 调用
+    let isCancelled = false
+
     const fetchUsers = async () => {
       try {
         setLoading(true)
-        // 模拟网络延迟
         await new Promise(resolve => setTimeout(resolve, 1000))
         
-        // 模拟数据
-        const mockUsers = [
-          { id: 1, name: '张三', email: 'zhangsan@example.com' },
-          { id: 2, name: '李四', email: 'lisi@example.com' },
-          { id: 3, name: '王五', email: 'wangwu@example.com' },
-          { id: 4, name: '赵六', email: 'zhaoliu@example.com' },
-        ]
-        
-        setUsers(mockUsers)
-        setLoading(false)
+        if (!isCancelled) {
+          const mockUsers = [
+            { id: 1, name: '张三', email: 'zhangsan@example.com' },
+            { id: 2, name: '李四', email: 'lisi@example.com' },
+            { id: 3, name: '王五', email: 'wangwu@example.com' },
+            { id: 4, name: '赵六', email: 'zhaoliu@example.com' },
+          ]
+          
+          setUsers(mockUsers)
+          setLoading(false)
+        }
       } catch (err) {
-        setError('加载用户数据失败')
-        setLoading(false)
+        if (!isCancelled) {
+          setError('加载用户数据失败')
+          setLoading(false)
+        }
       }
     }
 
     fetchUsers()
-  }, []) // 空依赖数组表示只在组件挂载时执行
+
+    return () => {
+      isCancelled = true
+    }
+  }, [])
 
   if (loading) {
     return (

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
 import Home from './pages/Home'
 import CounterPage from './pages/CounterPage'
 import TodoListPage from './pages/TodoListPage'
@@ -11,8 +11,8 @@ import TransitionPage from './pages/TransitionPage'
 
 function App() {
   return (
-    <div className="app">
-      <Navbar />
+    <div className="app-layout">
+      <Sidebar />
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
