@@ -11,9 +11,9 @@ function Counter() {
       <div className="demo-content">
         <div className="counter">{count}</div>
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
-          <button onClick={() => setCount(count - 1)}>减少</button>
+          <button onClick={() => setCount(prev => prev - 1)}>减少</button>
           <button onClick={() => setCount(0)}>重置</button>
-          <button onClick={() => setCount(count + 1)}>增加</button>
+          <button onClick={() => setCount(prev => prev + 1)}>增加</button>
         </div>
       </div>
       
