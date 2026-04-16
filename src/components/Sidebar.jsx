@@ -1,9 +1,8 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-function Sidebar() {
+function Sidebar({ isCollapsed = false, onToggle }) {
   const location = useLocation()
-  const [isCollapsed, setIsCollapsed] = useState(false)
 
   const navItems = [
     { path: '/', label: '首页', icon: '🏠', description: '项目概览和学习路线' },
@@ -69,7 +68,7 @@ function Sidebar() {
         </Link>
         <button 
           className="toggle-btn"
-          onClick={() => setIsCollapsed(!isCollapsed)}
+          onClick={onToggle}
           title={isCollapsed ? '展开侧边栏' : '收起侧边栏'}
         >
           {isCollapsed ? '→' : '←'}
